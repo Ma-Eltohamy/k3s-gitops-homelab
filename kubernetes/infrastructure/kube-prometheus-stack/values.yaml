@@ -14,10 +14,10 @@ kube-prometheus-stack:
       # Lower resource requirements for K3s
       resources:
         requests:
-          memory: 256Mi
+          memory: 1Gi
           cpu: 100m
         limits:
-          memory: 512Mi
+          memory: 2Gi
           cpu: 500m
 
       # Storage configuration
