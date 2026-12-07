@@ -1,0 +1,53 @@
+- name: Start
+  slug: start
+  width: slim
+  center-vertically: true
+  columns:
+    - size: full
+      widgets:
+        - type: search
+          search-engine: duckduckgo
+          autofocus: true
+          bangs:
+            - title: YouTube
+              shortcut: "!yt"
+              url: https://www.youtube.com/results?search_query={QUERY}
+            - title: r/kubernetes
+              shortcut: "!k8s"
+              url: https://www.reddit.com/r/kubernetes/search/?q={QUERY}&restrict_sr=1
+
+        - type: monitor
+          title: Platform
+          cache: 1m
+          sites:
+            - title: Argo CD
+              url: http://argocd.home.lab
+              check-url: http://argocd-server.argocd.svc.cluster.local
+              icon: si:argo
+            - title: Traefik
+              url: http://traefik.home.lab
+              icon: si:traefikproxy
+            - title: Pi-hole
+              url: http://pihole.home.lab/admin
+              icon: si:pihole
+
+        - type: monitor
+          title: Observability
+          cache: 1m
+          sites:
+            - title: Grafana
+              url: http://grafana.home.lab
+              check-url: http://kube-prometheus-stack-grafana.monitoring.svc.cluster.local
+              icon: si:grafana
+            - title: Prometheus
+              url: http://prometheus.home.lab
+              check-url: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090/-/healthy
+              icon: si:prometheus
+
+        - type: monitor
+          title: Apps
+          cache: 1m
+          sites:
+            - title: Langfuse
+              url: https://langfuse.yourdomain.com   # replace with your real Langfuse domain
+              icon: di:langfuse

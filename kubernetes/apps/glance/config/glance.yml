@@ -1,0 +1,13 @@
+server:
+  assets-path: /app/assets
+ 
+theme:
+  # Assets are browser-cached; CSS changes need a hard refresh (Ctrl+F5).
+  custom-css-file: /assets/user.css
+ 
+pages:
+  # Glance opens the first page by default. Swap these two lines
+  # if you want Start as your landing page / browser new-tab page.
+  # both files needed to be .yml (glance starts it with --config /app/config/glance.yml)
+  $include: home.yml
+  $include: startpage.yml
