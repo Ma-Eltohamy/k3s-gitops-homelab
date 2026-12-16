@@ -6,7 +6,6 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
-  - middleware-headers.yaml
   - sealed-secret.yaml
 
 configMapGenerator:
