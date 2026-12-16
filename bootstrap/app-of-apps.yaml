@@ -17,13 +17,13 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: app-of-apps
+  name: k3s-homelab-project-app-of-apps
   namespace: argocd
 spec:
   project: k3s-homelab-project
 
   source:
-    repoURL: https://github.com/Ma-Eltohamy/k3s-gitops-homelab.git
+    repoURL: https://github.com/Ma-Eltohamy/k3s-homelab-gitops.git
     targetRevision: main
     path: kubernetes/argocd-applications
 

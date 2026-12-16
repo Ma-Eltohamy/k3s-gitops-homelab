@@ -8,7 +8,7 @@ metadata:
 spec:
   project: k3s-homelab-project
   source:
-    repoURL: https://github.com/Ma-Eltohamy/k3s-gitops-homelab.git
+    repoURL: https://github.com/Ma-Eltohamy/k3s-homelab-gitops.git
     targetRevision: main
     path: kubernetes/infrastructure/kube-prometheus-stack # where my Chart.yaml is, then Argocd applys (helm template / helm dependency), which should resolve the dependency inside my Chart.yaml file
     helm:

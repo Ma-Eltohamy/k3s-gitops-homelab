@@ -18,8 +18,8 @@ read -rp "Argo CD AppProject name (must match 'project:' in your repo's apps) (d
 APP_PROJECT_NAME="${APP_PROJECT_NAME:-k3s-homelab-project}"
 is_rfc1123 "$APP_PROJECT_NAME" || fail "Invalid project name '$APP_PROJECT_NAME': lowercase letters, digits and '-' only"
 
-read -rp "Enter repo name (default: k3s-gitops-homelab): " REPO_NAME
-REPO_NAME="${REPO_NAME:-k3s-gitops-homelab}"
+read -rp "Enter repo name (default: k3s-homelab-gitops): " REPO_NAME
+REPO_NAME="${REPO_NAME:-k3s-homelab-gitops}"
 is_rfc1123 "$REPO_NAME" || fail "Invalid repo name: must be a lowercase RFC 1123 label"
 
 read -rp "Enter repo URL: " REPO_URL
