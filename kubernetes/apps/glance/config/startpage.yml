@@ -21,14 +21,17 @@
           cache: 1m
           sites:
             - title: Argo CD
-              url: http://argocd.home.lab
+              url: http://argocd.homelab
               check-url: http://argocd-server.argocd.svc.cluster.local
               icon: si:argo
             - title: Traefik
-              url: http://traefik.home.lab
+              url: http://traefik.homelab/dashboard/
+              # behind basic auth, so an unauthenticated check gets 401: that still means it is up
+              alt-status-codes:
+                - 401
               icon: si:traefikproxy
             - title: Pi-hole
-              url: http://pihole.home.lab/admin
+              url: http://pihole.homelab:8080/admin
               icon: si:pihole
 
         - type: monitor
@@ -36,18 +39,6 @@
           cache: 1m
           sites:
             - title: Grafana
-              url: http://grafana.home.lab
+              url: http://grafana.homelab
               check-url: http://kube-prometheus-stack-grafana.monitoring.svc.cluster.local
               icon: si:grafana
-            - title: Prometheus
-              url: http://prometheus.home.lab
-              check-url: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090/-/healthy
-              icon: si:prometheus
-
-        - type: monitor
-          title: Apps
-          cache: 1m
-          sites:
-            - title: Langfuse
-              url: https://langfuse.yourdomain.com   # replace with your real Langfuse domain
-              icon: di:langfuse
