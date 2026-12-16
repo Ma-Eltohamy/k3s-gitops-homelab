@@ -10,6 +10,9 @@ kube-prometheus-stack:
     prometheusSpec:
       # Reduce retention for edge/IoT deployments
       retention: 7d
+      # local-path does not enforce the 10Gi PVC size, so cap by size too (whichever hits first).
+      # 8GB leaves room for the WAL and compaction inside the 10Gi.
+      retentionSize: 8GB
 
       # Lower resource requirements for K3s
       resources:
@@ -28,17 +31,6 @@ kube-prometheus-stack:
             resources:
               requests:
                 storage: 10Gi
-
-      # Additional scrape configs for K3s-specific endpoints
-      additionalScrapeConfigs:
-        # Scrape K3s server metrics
-        - job_name: 'k3s-server'
-          static_configs:
-            - targets: ['localhost:10250']
-          scheme: https
-          tls_config:
-            insecure_skip_verify: true
-          bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
 
   # Disable components that may be too heavy for K3s
   alertmanager:
